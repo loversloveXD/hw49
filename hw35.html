@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Golf Game - MIT App Inventor Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .section {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        code {
+            background: #ecf0f1;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .component-list {
+            background: #e8f4f8;
+            padding: 10px;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏌️ Mini Golf Game - MIT App Inventor Project</h1>
+
+    <div class="section">
+        <h2>Components Needed</h2>
+        <div class="component-list">
+            <p><strong>Canvas:</strong> For drawing the golf course</p>
+            <p><strong>ImageSprite (Ball):</strong> Represents the golf ball</p>
+            <p><strong>ImageSprite (Hole):</strong> Represents the goal</p>
+            <p><strong>Button:</strong> To swing the club</p>
+            <p><strong>AccelerometerSensor:</strong> To detect device tilt</p>
+            <p><strong>Label:</strong> To display strokes counter</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>1. Sensors (Accelerometer)</h2>
+        <p>Detect device movement to control ball direction:</p>
+        <pre><code>When AccelerometerSensor.AccelerationChanged
+  Get xAccel → Controls ball X direction
+  Get yAccel → Controls ball Y direction
+  Update Ball.X and Ball.Y based on tilt</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>2. Sprites</h2>
+        <p>Use ImageSprite for game objects:</p>
+        <pre><code>Ball Sprite:
+  - Moves around the canvas
+  - Has X, Y coordinates
+  - Detects collisions with walls and hole
+
+Hole Sprite:
+  - Static goal position
+  - Collision detection with ball</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>3. Conditional Statements</h2>
+        <p>Check win conditions and game logic:</p>
+        <pre><code>If Ball.X near Hole.X AND Ball.Y near Hole.Y
+  → Ball reaches hole
+  → Disable ball movement
+  → Display "Hole in [strokes]!"
+  → Reset game
+
+If Ball speed = 0
+  → Allow next swing
+  → Increment stroke counter</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>Basic Game Flow</h2>
+        <ol>
+            <li>User tilts device (Accelerometer detects tilt)</li>
+            <li>Ball sprite moves based on sensor data</li>
+            <li>Check collision: if ball hits hole → WIN (conditional)</li>
+            <li>Check collision: if ball hits wall → Stop movement</li>
+            <li>Count strokes and display</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>Key Blocks in MIT App Inventor</h2>
+        <ul>
+            <li><code>Sensors</code> → AccelerometerSensor</li>
+            <li><code>Sprites</code> → ImageSprite for ball and hole</li>
+            <li><code>Control</code> → if/then blocks for conditions</li>
+            <li><code>Logic</code> → AND/OR for collision detection</li>
+            <li><code>Math</code> → Distance calculations</li>
+        </ul>
+    </div>
+</body>
+</html>
